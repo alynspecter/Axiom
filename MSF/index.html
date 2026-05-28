@@ -1,0 +1,362 @@
+```html
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+
+<script src="./cloner-v3-4.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./cloner-sw-v1-3.js?/freezenova=cmug/masked-special-forces/");
+
+    navigator.serviceWorker.register = async function () {
+        return Promise.reject(
+            new Error("Service Worker registration blocked by override")
+        );
+    };
+}
+</script>
+
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<title>Masked Special Forces - FreezeNova</title>
+
+<link rel="shortcut icon" href="TemplateData/favicon.ico">
+<link rel="stylesheet" href="TemplateData/style.css">
+
+<script src="TemplateData/UnityProgress.js"></script>
+<script src="Build/UnityLoader.js"></script>
+
+<link rel="canonical" href="https://freezenova.ubg235.com/?masked-special-forces.html" />
+
+<script src="./patch/freezenova/game.js?/assets/scripts/game.js"></script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="./patch/google/gtag.js?https://www.googletagmanager.com/gtag/js?id=G-GXS04HS5MX"></script>
+
+<script>
+window.dataLayer = window.dataLayer || [];
+
+function gtag() {
+    dataLayer.push(arguments);
+}
+
+gtag('js', new Date());
+gtag('config', 'G-GXS04HS5MX');
+</script>
+
+<script src="./patch/freezenova/promo.js?/assets/promo/promo.js" async></script>
+
+<script type="text/javascript" async>
+!function(e, t) {
+    var a = e.createElement("script"),
+        m = e.getElementsByTagName("script")[0];
+
+    a.async = 1;
+    a.src = t;
+
+    a.onload = function() {
+        console.log("Dynamic script loaded wg");
+
+        if (typeof window.syncPromoManager === "function") {
+            window.syncPromoManager(false);
+        }
+
+        window.wgLoaded = 1;
+    };
+
+    a.onerror = function() {
+        console.error("Failed to load wg");
+
+        if (typeof window.syncPromoManager === "function") {
+            window.syncPromoManager(true);
+        }
+
+        window.wgLoaded = 2;
+    };
+
+    m.parentNode.insertBefore(a, m);
+
+}(document,
+"./patch/wgplayer/wgplayer.json?https://universal.wgplayer.com/tag/?lh="
++ window.location.hostname
++ "&wp="
++ window.location.pathname
++ "&ws="
++ window.location.search);
+</script>
+
+<style>
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: black;
+}
+
+.webgl-content {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+#gameContainer {
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+</style>
+
+<script>
+
+function SubmitLeaderboardScore(newScore) {
+
+}
+
+function GetLeaderboardEntries() {
+
+}
+
+function InitApi(_appId) {
+    var dateNow = new Date();
+    var secondsSinceEpoch = Math.round(dateNow.getTime() / 1000);
+
+    console.log('InitApi');
+
+    window.callTime = secondsSinceEpoch - 181;
+}
+
+function InitExternEval(_appId) {
+    console.log("InitExternEval");
+
+    ExternEval();
+}
+
+function ExternEval() {
+
+    console.log("ExternEval");
+
+    var dateNow = new Date();
+    var secondsSinceEpoch = Math.round(dateNow.getTime() / 1000);
+
+    if (
+        window.callTime != undefined &&
+        secondsSinceEpoch - window.callTime > 180
+    ) {
+
+        console.log('ExternEval 2');
+
+        window.callTime = secondsSinceEpoch;
+
+        if (typeof preroll !== 'undefined') {
+
+            if (window[preroll.config.loaderObjectName] != undefined) {
+
+                gameInstance.SendMessage(
+                    'FreezeNovaAPI',
+                    'AdMessage',
+                    'onOpen'
+                );
+
+                try {
+
+                    window[preroll.config.loaderObjectName]
+                        .refetchAd(ExternEvalResumeGame);
+
+                } catch(err) {
+
+                    console.log(err.message);
+
+                    gameInstance.SendMessage(
+                        'FreezeNovaAPI',
+                        'AdMessage',
+                        'onClose'
+                    );
+                }
+            }
+        }
+    }
+}
+
+function ExternEvalResumeGame() {
+
+    console.log("ExternEvalResumeGame");
+
+    gameInstance.SendMessage(
+        'FreezeNovaAPI',
+        'AdMessage',
+        'onClose'
+    );
+}
+
+function PreloadRewarded() {
+
+    console.log("PreloadRewarded");
+
+    if (window.rewardedCallbacks == undefined) {
+
+        window.rewardedCallbacks = true;
+
+        try {
+
+            window[window.preroll.config.loaderObjectName]
+                .registerRewardCallbacks({
+
+                onReady: RewardedReady,
+                onSuccess: RewardedSuccess,
+                onFail: RewardedFail,
+                onClose: RewardedClose
+
+            });
+
+        } catch(err) {
+            console.log(err.message);
+        }
+    }
+}
+
+function ShowRewarded() {
+
+    console.log("ShowRewarded");
+
+    if (typeof preroll !== 'undefined') {
+
+        if (window.rewardedCallbacks == undefined) {
+            PreloadRewarded();
+        }
+
+        if (window[preroll.config.loaderObjectName] != undefined) {
+
+            gameInstance.SendMessage(
+                'FreezeNovaAPI',
+                'AdMessage',
+                'onOpen'
+            );
+
+            try {
+
+                window[preroll.config.loaderObjectName]
+                    .showRewardAd();
+
+            } catch(err) {
+
+                console.log(err.message);
+
+                gameInstance.SendMessage(
+                    'FreezeNovaAPI',
+                    'AdMessage',
+                    'onClose'
+                );
+            }
+        }
+    }
+}
+
+function RewardedReady() {
+
+    console.log("RewardedReady");
+
+    if (window.rewardedCount == undefined) {
+
+        window.rewardedCount = 1;
+
+        window.gameInstance.SendMessage(
+            'FreezeNovaAPI',
+            'RewardedReady'
+        );
+
+    } else {
+
+        window.rewardedCount = window.rewardedCount + 1;
+
+        window.gameInstance.SendMessage(
+            'FreezeNovaAPI',
+            'RewardedReady'
+        );
+    }
+}
+
+function RewardedSuccess() {
+
+    console.log("RewardedSuccess");
+
+    gameInstance.SendMessage(
+        'FreezeNovaAPI',
+        'AdMessage',
+        'RewardedOnRewarded'
+    );
+}
+
+function RewardedFail() {
+
+    console.log("RewardedFail");
+
+    gameInstance.SendMessage(
+        'FreezeNovaAPI',
+        'AdMessage',
+        'RewardedOnFail'
+    );
+}
+
+function RewardedClose() {
+
+    console.log("RewardedClose");
+
+    gameInstance.SendMessage(
+        'FreezeNovaAPI',
+        'AdMessage',
+        'onClose'
+    );
+}
+
+InitApi(0);
+
+function FitScreen() {
+
+    var gameContainer =
+        document.getElementById("gameContainer");
+
+    gameContainer.style.width =
+        window.innerWidth + "px";
+
+    gameContainer.style.height =
+        window.innerHeight + "px";
+}
+
+var gameInstance = UnityLoader.instantiate(
+    "gameContainer",
+    "Build/game.json",
+    {
+        onProgress: UnityProgress
+    }
+);
+
+window.addEventListener("resize", FitScreen);
+window.addEventListener("load", FitScreen);
+
+</script>
+
+</head>
+
+<body>
+
+<div class="webgl-content">
+    <div id="gameContainer"></div>
+</div>
+
+</body>
+</html>
+```
